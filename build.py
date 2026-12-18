@@ -61,7 +61,7 @@ def tvids(ids):
     return "".join(f'<div class="tv"><div class="vid v"><iframe src="https://www.youtube-nocookie.com/embed/{i}" title="{html.escape(TV[i][0])}" loading="lazy" allowfullscreen></iframe></div><p class="vmeta"><b>{html.escape(TV[i][0])}</b><br>~{fv(TV[i][1])} views</p></div>' for i in ids)
 def tsec(ids):
     return f'<section class="sec alt"><div class="c"><span class="eyebrow">Real patient stories</span><h2>Mga kuwento ng pasyente</h2><p class="lead">Mga patient video mula sa YouTube channel ni Dr. Ronald, karamihan mula sa panahon niya sa ActiveLife clinics.</p><div class="tvrow">{tvids(ids)}</div><p class="vmeta">Patient videos as posted on the channel; results vary per person.</p></div></section>'
-COMMON_FAQ=[("Magkano ang consult at gaano katagal?","₱1,723 para sa 15-minutong online consult kay Dr. Ronald sa Zoom. Pipili ka ng slot sa booking page."),("May libre bang option?","Oo — may libreng Staff Screening Line sa booking page para sa mabilisang tanong bago ka mag-book ng doctor consult."),("Paano ako magbabayad?","Sundin lang ang instructions sa booking page. Ang Zoom link ay ibibigay kapag confirmed na ang bayad."),("Puwede ba ito kapalit ng hospital o ER?","Hindi. Kung may red-flag symptoms ka (tingnan sa ibaba), pumunta agad sa ER.")]
+COMMON_FAQ=[("Magkano ang consult at gaano katagal?","$27 para sa 15-minutong online consult kay Dr. Ronald sa Zoom. Pipili ka ng slot sa booking page."),("May libre bang option?","Oo — may libreng Staff Screening Line sa booking page para sa mabilisang tanong bago ka mag-book ng doctor consult."),("Paano ako magbabayad?","Sundin lang ang instructions sa booking page. Ang Zoom link ay ibibigay kapag confirmed na ang bayad."),("Puwede ba ito kapalit ng hospital o ER?","Hindi. Kung may red-flag symptoms ka (tingnan sa ibaba), pumunta agad sa ER.")]
 
 def pic(n,alt,w,h,cls="",eager=False,prefix="img/"):
     ld='fetchpriority="high"' if eager else 'loading="lazy"'
@@ -86,7 +86,7 @@ def page(p):
     cta=lambda txt="Book Online Consult",cls="btn": f'<a class="{cls} book" href="{BOOK}">{txt} <span aria-hidden="true">→</span></a>'
     return f'''<!doctype html><html lang="fil"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{p["tl"]} — Online Consult with Dr. Ronald Samaniego, DPT | The Angry Doc</title>
-<meta name="description" content="{p["tl"]}: 15-minute online consult with Dr. Ronald Samaniego, Doctor of Physical Therapy. ₱1,723 via Zoom. Athletic Therapy Center, Bacoor.">
+<meta name="description" content="{p["tl"]}: 15-minute online consult with Dr. Ronald Samaniego, Doctor of Physical Therapy. $27 via Zoom. Athletic Therapy Center, Bacoor.">
 <meta property="og:title" content="{p["tl"]} — The Angry Doc"><meta property="og:image" content="img/dr-ronald-headshot.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -98,7 +98,7 @@ def page(p):
 <span class="eyebrow">{p["tl"]} · Online Consult</span>
 <h1>{p["hook"]}</h1><p class="sub">{p["sub"]}</p>
 <div class="ctas">{cta()}<a class="btn ghost" href="#video">Panoorin muna</a></div>
-<div class="trust"><span>{I['video']} 15-min Zoom</span><span>{I['clock']} ₱1,723 doctor consult</span><span>{I['shield']} Doctor of Physical Therapy</span></div>
+<div class="trust"><span>{I['video']} 15-min Zoom</span><span>{I['clock']} $27 doctor consult</span><span>{I['shield']} Doctor of Physical Therapy</span></div>
 </div><figure class="doc-hero rv">{pic("dr-ronald-headshot",HS_ALT,835,1000,"",True)}<figcaption><b>Dr. Ronald Samaniego, PT, DPT</b><span>Ang iyong doktor · The Angry Doc</span></figcaption></figure></div></header>
 
 <section class="sec alt" id="video"><div class="c"><span class="eyebrow">Mula sa YouTube channel</span><h2>Panoorin si Dr. Ronald na ipaliwanag ito</h2><p class="lead">Mga totoong video mula sa The Angry Doc channel tungkol sa {p["name"].lower()}.</p><div class="cards c2" style="margin-top:28px">{vids}</div></div></section>
@@ -113,8 +113,8 @@ def page(p):
 <div class="card rv"><h3><span style="color:#f08a8f">{I['spark']}</span> Approach ni Angry Doc</h3><ul class="yes"><li><b>Pain education</b> — maiintindihan mo ang kondisyon mo</li><li><b>Graded movement</b> — unti-unting dagdag na galaw at lakas</li><li><b>Assessment-based</b> — hinahanap ang tunay na pinanggagalingan</li><li><b>Malinaw na plano</b> at kailan dapat mag-refer</li></ul></div></div></div></section>
 
 <section class="sec" id="consult"><div class="c"><span class="eyebrow">Ano ang mangyayari</span><h2>Ang iyong 15-minutong online consult</h2>
-<div class="steps" style="margin-top:28px"><div class="card rv"><h3>Pumili ng slot</h3><p>Buksan ang booking page at pumili ng oras na swak sa'yo.</p></div><div class="card rv"><h3>Magbayad ng ₱1,723</h3><p>Sundin ang payment instructions. Makukuha mo ang Zoom link kapag confirmed.</p></div><div class="card rv"><h3>Mag-Zoom kay Dr. Ronald</h3><p>Ikukuwento mo ang sintomas; may simpleng movement checks gamit ang camera.</p></div><div class="card rv"><h3>Umalis nang may plano</h3><p>Malinaw na paliwanag, unang hakbang na exercises, at susunod na gagawin.</p></div></div>
-<div class="price rv"><div><small>Doctor consult</small><div class="amt">₱1,723</div><small>15 minuto · Zoom · kasama si Dr. Ronald</small></div><div>{cta()}<p class="vmeta" style="margin-top:4px">May tanong muna? May <b>libreng Staff Screening Line</b> sa booking page.</p></div></div></div></section>
+<div class="steps" style="margin-top:28px"><div class="card rv"><h3>Pumili ng slot</h3><p>Buksan ang booking page at pumili ng oras na swak sa'yo.</p></div><div class="card rv"><h3>Magbayad ng $27</h3><p>Sundin ang payment instructions. Makukuha mo ang Zoom link kapag confirmed.</p></div><div class="card rv"><h3>Mag-Zoom kay Dr. Ronald</h3><p>Ikukuwento mo ang sintomas; may simpleng movement checks gamit ang camera.</p></div><div class="card rv"><h3>Umalis nang may plano</h3><p>Malinaw na paliwanag, unang hakbang na exercises, at susunod na gagawin.</p></div></div>
+<div class="price rv"><div><small>Doctor consult</small><div class="amt">$27</div><small>15 minuto · Zoom · kasama si Dr. Ronald</small></div><div>{cta()}<p class="vmeta" style="margin-top:4px">May tanong muna? May <b>libreng Staff Screening Line</b> sa booking page.</p></div></div></div></section>
 
 <section class="sec dark"><div class="c about about-ph"><figure class="studio rv">{pic("dr-ronald-studio",ST_ALT,1000,914)}<figcaption>As seen on <b>The Angry Doc</b></figcaption></figure><div class="rv"><span class="eyebrow">Meet your doctor · Tungkol kay Dr. Ronald</span><h2>Dr. Ronald Samaniego, PT, DPT</h2>
 <p>Doctor of Physical Therapy na nag-practice sa Chicago, USA bago bumalik sa Pilipinas para dalhin ang modern physical therapy. Siya ang \u201cThe Angry Doc\u201d — kilala sa diretso at walang-paligoy na paliwanag tungkol sa sakit ng katawan. Ngayon ay nasa Athletic Therapy Center, Bacoor, at tumatanggap ng online consults sa buong Pilipinas.</p>
@@ -130,7 +130,7 @@ def page(p):
 {optin(p["slug"])}
 <section class="sec dark final"><div class="c"><h2>Huwag mo nang tiisin.</h2><p class="lead">15 minuto lang, malalaman mo na kung ano ang susunod mong gagawin.</p><div class="ctas" style="justify-content:center">{cta()}</div></div></section>
 <footer><div class="c">© 2026 The Angry Doc · Athletic Therapy Center, Bacoor · <a href="index.html">Lahat ng kondisyon</a> · <a href="https://askangrydoc.com/groups">FREE Facebook support groups</a><br>Educational content only — not medical advice.</div></footer>
-<div class="sticky"><div><b>{p["name"]} consult</b><br>₱1,723 · 15 min · Zoom</div>{cta("Book Now")}</div>
+<div class="sticky"><div><b>{p["name"]} consult</b><br>$27 · 15 min · Zoom</div>{cta("Book Now")}</div>
 <script src="funnel.js" defer></script></body></html>'''
 
 for p in P: open(p["slug"]+".html","w").write(page(p))
@@ -140,11 +140,11 @@ open("funnels/index.html","w").write(f'''<!doctype html><html lang="fil"><head><
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../styles.css">
 <!-- Meta Pixel: paste your Meta Pixel base code here (replace YOUR_PIXEL_ID). --></head><body>
 <nav class="top"><div class="c"><a class="brand" href="index.html">The Angry Doc<small>Athletic Therapy Center · Bacoor</small></a><a class="btn sm book" href="{BOOK}">Book Consult</a></div></nav>
-<header class="hero"><div class="c grid"><div><span class="eyebrow">Online Physical Therapy Consult</span><h1>Sakit ng katawan? <em>Alamin ang totoo.</em></h1><p class="sub">15-minutong Zoom consult kay Dr. Ronald Samaniego, Doctor of Physical Therapy — ₱1,723. Pumili ng kondisyon mo para magsimula.</p><div class="ctas"><a class="btn book" href="{BOOK}">Book Online Consult →</a></div></div><figure class="doc-hero rv">{pic("dr-ronald-headshot",HS_ALT,835,1000,"",True,prefix="../img/")}<figcaption><b>Dr. Ronald Samaniego, PT, DPT</b><span>Doctor of Physical Therapy · The Angry Doc</span></figcaption></figure></div></header>
+<header class="hero"><div class="c grid"><div><span class="eyebrow">Online Physical Therapy Consult</span><h1>Sakit ng katawan? <em>Alamin ang totoo.</em></h1><p class="sub">15-minutong Zoom consult kay Dr. Ronald Samaniego, Doctor of Physical Therapy — $27. Pumili ng kondisyon mo para magsimula.</p><div class="ctas"><a class="btn book" href="{BOOK}">Book Online Consult →</a></div></div><figure class="doc-hero rv">{pic("dr-ronald-headshot",HS_ALT,835,1000,"",True,prefix="../img/")}<figcaption><b>Dr. Ronald Samaniego, PT, DPT</b><span>Doctor of Physical Therapy · The Angry Doc</span></figcaption></figure></div></header>
 <section class="sec dark"><div class="c about about-ph"><figure class="studio rv">{pic("dr-ronald-studio",ST_ALT,1000,914,prefix="../img/")}<figcaption>As seen on <b>The Angry Doc</b></figcaption></figure><div class="rv"><span class="eyebrow">Meet your doctor</span><h2>Dr. Ronald Samaniego, PT, DPT</h2><p>Doctor of Physical Therapy na nag-practice sa Chicago, USA. Siya ang \u201cThe Angry Doc\u201d — diretso at walang-paligoy na paliwanag tungkol sa sakit ng katawan. Online consults sa buong Pilipinas mula sa Athletic Therapy Center, Bacoor.</p><div class="stats"><div><b>19.3K</b><span>YouTube subscribers</span></div><div><b>200+</b><span>long-form videos</span></div></div></div></div></section>
 <section class="sec"><div class="c"><div class="cards c3 hub">{cards}</div></div></section>
 {tsec(TMAP["hub"])}
 {optin('index')}
 <footer><div class="c">© 2026 The Angry Doc · Educational content only — not medical advice.</div></footer>
-<div class="sticky"><div><b>Online consult</b><br>₱1,723 · 15 min · Zoom</div><a class="btn book" href="{BOOK}">Book Now</a></div>
+<div class="sticky"><div><b>Online consult</b><br>$27 · 15 min · Zoom</div><a class="btn book" href="{BOOK}">Book Now</a></div>
 <script src="../funnel.js" defer></script></body></html>''')
